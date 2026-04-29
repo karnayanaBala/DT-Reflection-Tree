@@ -1,0 +1,95 @@
+{
+  "nodes": [
+    {"id":"START","type":"start","text":"Good evening. Let's reflect on your day."},
+
+    {"id":"A1_Q1","parentId":"START","type":"question",
+     "text":"How would you describe your day?",
+     "options":["Productive","Tough","Mixed","Frustrating"]},
+
+    {"id":"A1_D1","parentId":"A1_Q1","type":"decision",
+     "rules":"Productive|Mixed:A1_Q2_HIGH;Tough|Frustrating:A1_Q2_LOW"},
+
+    {"id":"A1_Q2_HIGH","parentId":"A1_D1","type":"question",
+     "text":"What made things go well?",
+     "options":["My effort","Team support","Luck","Adaptability"],
+     "signal":"axis1:internal"},
+
+    {"id":"A1_Q2_LOW","parentId":"A1_D1","type":"question",
+     "text":"When things went wrong, what did you do?",
+     "options":["Tried to fix it","Waited for help","Felt stuck","Ignored it"],
+     "signal":"axis1:external"},
+
+    {"id":"A1_R1","parentId":"A1_Q2_HIGH","type":"reflection",
+     "text":"You took ownership of your outcomes. That shows strong agency."},
+
+    {"id":"A1_R2","parentId":"A1_Q2_LOW","type":"reflection",
+     "text":"It seems circumstances influenced your day. Where could you have acted differently?"},
+
+    {"id":"BRIDGE1","parentId":"A1_R1","type":"bridge",
+     "text":"Now let's look at what you contributed today.","target":"A2_Q1"},
+
+    {"id":"BRIDGE1B","parentId":"A1_R2","type":"bridge",
+     "text":"Now let's look at what you contributed today.","target":"A2_Q1"},
+
+    {"id":"A2_Q1","type":"question",
+     "text":"Which describes your interaction today?",
+     "options":["Helped someone","Did extra work","Expected recognition","Felt ignored"]},
+
+    {"id":"A2_D1","parentId":"A2_Q1","type":"decision",
+     "rules":"Helped someone|Did extra work:A2_Q2_POS;Expected recognition|Felt ignored:A2_Q2_NEG"},
+
+    {"id":"A2_Q2_POS","parentId":"A2_D1","type":"question",
+     "text":"Why did you contribute?",
+     "options":["Team success","Personal growth","Responsibility"],
+     "signal":"axis2:contribution"},
+
+    {"id":"A2_Q2_NEG","parentId":"A2_D1","type":"question",
+     "text":"What bothered you most?",
+     "options":["Lack of recognition","Others’ effort","Unfairness"],
+     "signal":"axis2:entitlement"},
+
+    {"id":"A2_R1","parentId":"A2_Q2_POS","type":"reflection",
+     "text":"You focused on giving value. That builds long-term impact."},
+
+    {"id":"A2_R2","parentId":"A2_Q2_NEG","type":"reflection",
+     "text":"It's natural to expect fairness. But contribution often creates recognition over time."},
+
+    {"id":"BRIDGE2","parentId":"A2_R1","type":"bridge",
+     "text":"Now let's expand your perspective.","target":"A3_Q1"},
+
+    {"id":"BRIDGE2B","parentId":"A2_R2","type":"bridge",
+     "text":"Now let's expand your perspective.","target":"A3_Q1"},
+
+    {"id":"A3_Q1","type":"question",
+     "text":"Who were you thinking about most today?",
+     "options":["Myself","Team","Colleague","Customer"]},
+
+    {"id":"A3_D1","parentId":"A3_Q1","type":"decision",
+     "rules":"Myself:A3_Q2_SELF;Team|Colleague|Customer:A3_Q2_OTHERS"},
+
+    {"id":"A3_Q2_SELF","parentId":"A3_D1","type":"question",
+     "text":"What mattered most to you?",
+     "options":["My tasks","My stress","My results"],
+     "signal":"axis3:self"},
+
+    {"id":"A3_Q2_OTHERS","parentId":"A3_D1","type":"question",
+     "text":"Who did you impact?",
+     "options":["Team","Individual","Customer"],
+     "signal":"axis3:others"},
+
+    {"id":"A3_R1","parentId":"A3_Q2_SELF","type":"reflection",
+     "text":"Focusing on yourself is natural. Expanding outward can create deeper meaning."},
+
+    {"id":"A3_R2","parentId":"A3_Q2_OTHERS","type":"reflection",
+     "text":"You considered others. That creates purpose beyond tasks."},
+
+    {"id":"SUMMARY","parentId":"A3_R1","type":"summary",
+     "text":"Today you showed {axis1} agency, {axis2} orientation, and {axis3} awareness."},
+
+    {"id":"SUMMARY2","parentId":"A3_R2","type":"summary",
+     "text":"Today you showed {axis1} agency, {axis2} orientation, and {axis3} awareness."},
+
+    {"id":"END","parentId":"SUMMARY","type":"end","text":"See you tomorrow."},
+    {"id":"END2","parentId":"SUMMARY2","type":"end","text":"See you tomorrow."}
+  ]
+}
